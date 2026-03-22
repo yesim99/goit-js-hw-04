@@ -1,13 +1,17 @@
 'use strict'
 function calcAverageCalories(days) {
 
-    let total = 0;
+  let total = 0;
     for (const day of days) {
         total += day.calories;
-    }
-    const calcAverageCalories = total / days.length;
-    return calcAverageCalories;
+  }
+  if (days.length === 0) {
+    return 0;
+  }
+    const averageCalories = total / days.length;
+    return averageCalories;
 }
+
 console.log(
   calcAverageCalories([
     { day: "monday", calories: 3010 },
